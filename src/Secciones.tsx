@@ -426,7 +426,6 @@ export function Calidad() {
               className="absolute inset-0 size-full scale-[1.18] object-cover"
             />
             <Sello />
-            <span className="absolute bottom-5 left-5 rounded-full bg-negro/70 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">Plancha a 230 °C, todos los días</span>
           </div>
           <div className="flex flex-col justify-center px-6 pb-10 pt-6 text-negro md:px-12 md:py-14">
             <p className="mb-4 text-[15px] font-semibold text-negro/70">Nuestra receta</p>
