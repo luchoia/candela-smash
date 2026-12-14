@@ -1,12 +1,11 @@
 @import 'tailwindcss';
 
 /* Fuentes propias con preload en index.html: sin salto de layout al cargar */
-@font-face { font-family: 'Big Shoulders Display'; font-weight: 800; font-display: swap; src: url('/fonts/big-shoulders-800.woff2') format('woff2'); }
-@font-face { font-family: 'Big Shoulders Display'; font-weight: 900; font-display: swap; src: url('/fonts/big-shoulders-900.woff2') format('woff2'); }
+@font-face { font-family: 'Anton'; font-weight: 400; font-display: swap; src: url('/fonts/anton-400.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage Grotesque Variable'; font-weight: 200 800; font-display: swap; src: url('/fonts/bricolage-wght.woff2') format('woff2-variations'); }
 
 @theme {
-  --font-display: 'Big Shoulders Display', 'Impact', sans-serif;
+  --font-display: 'Anton', 'Impact', sans-serif;
   --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --color-negro: #0b0908;
   --color-carbon: #171311;
@@ -30,9 +29,9 @@ body { font-family: var(--font-sans); overflow-x: clip; background: #fff; }
 
 .display {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.82;
+  line-height: 0.9;
   letter-spacing: -0.01em;
 }
 .num { font-variant-numeric: tabular-nums; }

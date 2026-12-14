@@ -133,9 +133,13 @@ const AVATARES = [1, 2, 3, 4]
 
 export function Pedido() {
   return (
-    <section className="relative z-10 -mt-20 rounded-t-[40px] bg-white px-5 pt-8 md:-mt-24 md:rounded-t-[64px] md:px-8 md:pt-10">
-      <div className="mx-auto grid max-w-[1376px] gap-4 lg:grid-cols-[1fr_1.15fr_1fr] lg:items-stretch">
-        <Revelar>
+    <section className="relative z-10 -mt-16 bg-white px-5 md:-mt-20 md:rounded-t-[48px] md:px-8">
+      {/* Curva que sube al centro: ahí vive el botón de pedir */}
+      <svg aria-hidden viewBox="0 0 600 90" preserveAspectRatio="none" className="absolute bottom-full left-1/2 -mb-px h-16 w-full max-w-[440px] -translate-x-1/2 fill-white md:h-[88px] md:max-w-none md:w-[600px]">
+        <path d="M0 90 C70 90 95 0 175 0 L425 0 C505 0 530 90 600 90 Z" />
+      </svg>
+      <div className="mx-auto grid max-w-[1376px] gap-4 lg:grid-cols-[1fr_1.15fr_1fr] lg:items-start">
+        <Revelar className="lg:-mt-14">
           <button onClick={() => irA('menu')} className="group flex h-full w-full items-center gap-4 rounded-[28px] bg-hueso p-3 pr-5 text-left transition-colors hover:bg-[#ece7e2]">
             <span className="relative size-24 shrink-0 overflow-hidden rounded-[20px] bg-negro">
               <img src="/img/m-clasica-420.webp" alt="" width={420} height={420} loading="lazy" className="size-full scale-125 object-cover transition-transform duration-700 group-hover:scale-[1.38]" />
@@ -150,7 +154,7 @@ export function Pedido() {
           </button>
         </Revelar>
 
-        <Revelar delay={0.08} className="flex flex-col items-center justify-center gap-4 px-2 py-6 text-center lg:py-2">
+        <Revelar delay={0.08} className="order-first -mt-12 flex flex-col items-center gap-5 pb-4 text-center md:-mt-16 lg:order-none">
           <a
             href="https://wa.me/?text=Hola%20Candela%2C%20quiero%20pedir%20a%20domicilio"
             target="_blank"
@@ -164,11 +168,11 @@ export function Pedido() {
               <Flecha />
             </span>
           </a>
-          <p className="max-w-xs text-[15px] leading-snug text-negro/65">Smash de verdad pa'l antojo serio. Te llega calientica en Medellín y Bogotá.</p>
+          <p className="max-w-xs text-[17px] font-semibold leading-snug text-negro">Smash de verdad pa'l antojo serio. Te llega calientica en Medellín y Bogotá.</p>
         </Revelar>
 
-        <Revelar delay={0.16}>
-          <div className="relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-[28px] bg-negro p-5 pl-6 text-white">
+        <Revelar delay={0.16} className="lg:-mt-14">
+          <div className="relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-[28px] bg-carbon p-5 pl-6 text-white ring-1 ring-white/10">
             <div aria-hidden className="absolute -right-10 -top-16 size-48 rounded-full bg-brasa/30 blur-3xl" />
             <div className="relative">
               <p className="display num whitespace-nowrap text-[46px] leading-[0.85] text-brasa md:text-[54px]">+85 mil</p>

@@ -147,7 +147,7 @@ export function Hero() {
   }, [quieto, mx, my])
 
   return (
-    <section ref={ref} id="inicio" className="grano relative isolate overflow-hidden bg-negro pb-28 pt-28 text-white md:pb-44 md:pt-32">
+    <section ref={ref} id="inicio" className="grano relative isolate overflow-hidden bg-negro pb-48 pt-28 text-white md:pb-44 md:pt-32">
       {/* resplandor de la plancha */}
       <motion.div
         aria-hidden
