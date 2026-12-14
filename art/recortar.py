@@ -135,6 +135,13 @@ def fotos():
         av.crop(caja).resize((128, 128), Image.LANCZOS).save(PUBLICO / f"avatar-{k + 1}.webp", "WEBP", quality=82, method=6)
 
 
+def iconos():
+    for n in ("carne", "pan", "salsa"):
+        rgba = recortar_contenido(matte(f"icono-{n}"))
+        guardar(Image.fromarray(rgba, "RGBA"), f"icono-{n}", (280,))
+        print(n, rgba.shape)
+
+
 if __name__ == "__main__":
     que = sys.argv[1:] or ["hero", "fotos"]
     PUBLICO.mkdir(parents=True, exist_ok=True)
@@ -144,3 +151,5 @@ if __name__ == "__main__":
         ingredientes(["pan", "carne", "queso", "tocineta", "lechuga", "cebolla", "pepinillos"])
     if "fotos" in que:
         fotos()
+    if "iconos" in que:
+        iconos()

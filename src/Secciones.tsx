@@ -340,14 +340,10 @@ export function Marquesina() {
 }
 
 /* ---------- Calidad: cero atajos ---------- */
-const Res = () => <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9c-2 0-4-2-4-4 2 0 4 1 5 2M26 9c2 0 4-2 4-4-2 0-4 1-5 2M8 8h16l-1 9c-.3 3-1 5-3 7h-8c-2-2-2.7-4-3-7z" /><circle cx="13" cy="14" r="1" fill="currentColor" /><circle cx="19" cy="14" r="1" fill="currentColor" /><path d="M13 21h6" /></svg>
-const Pan = () => <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 18c0-7 5.5-11 12-11s12 4 12 11z" /><path d="M4 22h24M6 26h20" /><path d="M11 12l.5 1M16 10.5v1M21 12l-.5 1" /></svg>
-const Salsa = () => <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 3h6v4l3 4v15a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V11l3-4z" /><path d="M10 16h12" /><path d="M16 20c-1.5 1.5-1.5 3 0 4" /></svg>
-
 const PILARES = [
-  { icono: <Res />, t: 'Carne 100% natural', d: 'Res colombiana sin rellenos, molida cada mañana y madurada en frío.' },
-  { icono: <Pan />, t: 'Pan horneado a diario', d: 'Brioche de mantequilla que sale del horno el mismo día. Nunca congelado.' },
-  { icono: <Salsa />, t: 'Salsa secreta de la casa', d: 'Chipotle, ajo asado y un toque que no contamos. Ni que nos rueguen.' },
+  { img: 'carne', t: 'Carne 100% natural', d: 'Res colombiana sin rellenos, molida cada mañana y madurada en frío.' },
+  { img: 'pan', t: 'Pan horneado a diario', d: 'Brioche de mantequilla que sale del horno el mismo día. Nunca congelado.' },
+  { img: 'salsa', t: 'Salsa secreta de la casa', d: 'Chipotle, ajo asado y un toque que no contamos. Ni que nos rueguen.' },
 ]
 
 /* Tarjeta blanca con canto negro: se inclina con el mouse y el ícono sale hacia adelante */
@@ -378,11 +374,16 @@ function Pilar({ p, i }: { p: (typeof PILARES)[number]; i: number }) {
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className="relative flex items-center gap-5 rounded-[26px] border-2 border-negro bg-white p-4 pr-6 shadow-[0_8px_0_#0b0908,0_26px_40px_-12px_rgba(11,9,8,0.55)] transition-[box-shadow,translate] duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_0_#0b0908,0_36px_50px_-14px_rgba(11,9,8,0.6)]"
       >
-        <span
-          style={{ transform: 'translateZ(46px)' }}
-          className="relative grid size-16 shrink-0 place-items-center rounded-[18px] bg-gradient-to-br from-fuego to-brasa text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.45),0_6px_0_#b83a06,0_14px_22px_-6px_rgba(255,91,20,0.7)]"
-        >
-          {p.icono}
+        <span style={{ transform: 'translateZ(60px)', transformStyle: 'preserve-3d' }} className="relative -my-8 grid size-24 shrink-0 place-items-center md:size-28">
+          <span aria-hidden className="absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(255,138,30,0.55),transparent_70%)] blur-md" />
+          <img
+            src={`/img/icono-${p.img}-280.webp`}
+            alt=""
+            width={280}
+            height={280}
+            loading="lazy"
+            className="relative w-full object-contain drop-shadow-[0_14px_12px_rgba(11,9,8,0.45)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[-6deg] group-hover:scale-110"
+          />
         </span>
         <span style={{ transform: 'translateZ(24px)' }} className="relative flex-1 sm:pr-10">
           <span className="block text-[18px] font-bold leading-tight text-negro">{p.t}</span>
