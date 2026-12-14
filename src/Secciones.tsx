@@ -346,7 +346,7 @@ const PILARES = [
   { img: 'salsa', t: 'Salsa secreta de la casa', d: 'Chipotle, ajo asado y un toque que no contamos. Ni que nos rueguen.' },
 ]
 
-/* Tarjeta blanca con canto negro: se inclina con el mouse y el ícono sale hacia adelante */
+/* Tarjeta blanca: se inclina con el mouse y el ícono sale hacia adelante */
 function Pilar({ p, i }: { p: (typeof PILARES)[number]; i: number }) {
   const quieto = useReducedMotion()
   const mx = useMotionValue(0)
@@ -362,7 +362,7 @@ function Pilar({ p, i }: { p: (typeof PILARES)[number]; i: number }) {
   const soltar = () => { mx.set(0); my.set(0) }
   return (
     <motion.li
-      className={`group relative ${['', 'lg:ml-8', 'lg:ml-16'][i]}`}
+      className="group relative"
       initial={{ opacity: 0, y: 40, rotateX: -25 }}
       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, amount: 0.6 }}
@@ -372,7 +372,7 @@ function Pilar({ p, i }: { p: (typeof PILARES)[number]; i: number }) {
         onPointerMove={mover}
         onPointerLeave={soltar}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="relative flex items-center gap-5 rounded-[26px] border-2 border-negro bg-white p-4 pr-6 shadow-[0_8px_0_#0b0908,0_26px_40px_-12px_rgba(11,9,8,0.55)] transition-[box-shadow,translate] duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_0_#0b0908,0_36px_50px_-14px_rgba(11,9,8,0.6)]"
+        className="relative flex h-full items-center gap-5 rounded-[26px] bg-white p-4 pr-6 shadow-[0_20px_40px_-16px_rgba(11,9,8,0.5)] transition-[box-shadow,translate] duration-300 hover:-translate-y-1.5 hover:shadow-[0_32px_56px_-18px_rgba(11,9,8,0.6)]"
       >
         <span style={{ transform: 'translateZ(60px)', transformStyle: 'preserve-3d' }} className="relative -my-8 grid size-24 shrink-0 place-items-center md:size-28">
           <span aria-hidden className="absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(255,138,30,0.55),transparent_70%)] blur-md" />
@@ -385,7 +385,7 @@ function Pilar({ p, i }: { p: (typeof PILARES)[number]; i: number }) {
             className="relative w-full object-contain drop-shadow-[0_14px_12px_rgba(11,9,8,0.45)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[-6deg] group-hover:scale-110"
           />
         </span>
-        <span style={{ transform: 'translateZ(24px)' }} className="relative flex-1 sm:pr-10">
+        <span style={{ transform: 'translateZ(24px)' }} className="relative flex-1 sm:pr-16">
           <span className="block text-[18px] font-bold leading-tight text-negro">{p.t}</span>
           <span className="mt-1 block text-sm leading-snug text-negro/60">{p.d}</span>
         </span>
@@ -440,7 +440,7 @@ export function Calidad() {
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-negro/80">
               Una bola de carne, una plancha que quema y una espátula pesada. Aplastamos fuerte para que se forme esa costra crocante que sabe a gloria. Así de simple, así de serio.
             </p>
-            <ul className="mt-10 space-y-5 [perspective:1200px]">
+            <ul className="mt-10 grid auto-rows-fr gap-5 [perspective:1200px]">
               {PILARES.map((p, i) => <Pilar key={p.t} p={p} i={i} />)}
             </ul>
           </div>
