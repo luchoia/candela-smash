@@ -67,10 +67,10 @@ export function Nav({ carrito }: { carrito: number }) {
             ))}
           </ul>
           <div className="relative z-50 flex items-center gap-2">
-            <button onClick={() => ir('menu')} className="group relative inline-flex h-11 items-center gap-2 rounded-full bg-white pl-5 pr-2 text-[15px] font-semibold text-negro transition-transform active:scale-95">
+            <a href="https://wa.me/?text=Hola%20Candela%2C%20quiero%20pedir" target="_blank" rel="noreferrer" className="group relative inline-flex h-11 items-center gap-2 rounded-full bg-white pl-5 pr-2 text-[15px] font-semibold text-negro transition-transform active:scale-95">
               Pedir ya
-              <span className="grid size-7 place-items-center rounded-full bg-brasa text-white transition-transform duration-300 group-hover:rotate-[-45deg]">
-                <Flecha className="size-3.5" />
+              <span className="grid size-7 place-items-center rounded-full bg-brasa text-white [&>svg]:size-4">
+                <WhatsApp />
               </span>
               <AnimatePresence>
                 {carrito > 0 && (
@@ -86,7 +86,7 @@ export function Nav({ carrito }: { carrito: number }) {
                   </motion.span>
                 )}
               </AnimatePresence>
-            </button>
+            </a>
             <button onClick={() => setAbierto(!abierto)} aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={abierto} className="grid size-11 place-items-center rounded-full border border-white/20 md:hidden">
               <span className="relative block h-3 w-5">
                 <span className={`absolute left-0 top-0 h-0.5 w-5 rounded bg-white transition-transform duration-300 ${abierto ? 'translate-y-[5px] rotate-45' : ''}`} />
