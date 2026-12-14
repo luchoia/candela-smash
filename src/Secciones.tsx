@@ -450,7 +450,6 @@ export function Combo() {
       <Revelar className="mx-auto max-w-[1376px]">
         <div className="relative grid overflow-hidden rounded-[36px] bg-[#0e0a08] text-white md:rounded-[56px] lg:grid-cols-[0.85fr_1.15fr]">
           <div className="relative z-10 flex flex-col justify-center px-6 pb-4 pt-12 md:px-14 md:py-16">
-            <span className="mb-6 inline-flex w-max items-center gap-2 rounded-full bg-brasa px-4 py-1.5 text-sm font-semibold"><Llama className="h-3.5 w-auto" /> Combo de la casa</span>
             <h2 className="display text-[20vw] leading-[0.8] md:text-[120px]">Combo<br /><span className="text-brasa">Candela</span></h2>
             <p className="mt-6 max-w-sm text-[17px] leading-relaxed text-white/70">La Candela, papitas criollas y limonada de coco. Todo empacado y caliente pa' llevar.</p>
             <div className="mt-8 flex flex-wrap items-end gap-x-5 gap-y-2">
