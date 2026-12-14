@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CATEGORIAS, SEDES, pesos, type Producto } from './datos'
 import { irA } from './scroll'
@@ -350,6 +350,66 @@ const PILARES = [
   { icono: <Salsa />, t: 'Salsa secreta de la casa', d: 'Chipotle, ajo asado y un toque que no contamos. Ni que nos rueguen.' },
 ]
 
+/* Tarjeta blanca con canto negro: se inclina con el mouse y el ícono sale hacia adelante */
+function Pilar({ p, i }: { p: (typeof PILARES)[number]; i: number }) {
+  const quieto = useReducedMotion()
+  const mx = useMotionValue(0)
+  const my = useMotionValue(0)
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-14, 14]), { stiffness: 220, damping: 18 })
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [12, -12]), { stiffness: 220, damping: 18 })
+  const mover = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (quieto) return
+    const r = e.currentTarget.getBoundingClientRect()
+    mx.set((e.clientX - r.left) / r.width - 0.5)
+    my.set((e.clientY - r.top) / r.height - 0.5)
+  }
+  const soltar = () => { mx.set(0); my.set(0) }
+  return (
+    <motion.li
+      className={`group relative ${['', 'lg:ml-8', 'lg:ml-16'][i]}`}
+      initial={{ opacity: 0, y: 40, rotateX: -25 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ delay: 0.15 + i * 0.12, duration: 0.8, ease: suave }}
+    >
+      <motion.div
+        onPointerMove={mover}
+        onPointerLeave={soltar}
+        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        className="relative flex items-center gap-5 rounded-[26px] border-2 border-negro bg-white p-4 pr-6 shadow-[0_8px_0_#0b0908,0_26px_40px_-12px_rgba(11,9,8,0.55)] transition-[box-shadow,translate] duration-300 hover:-translate-y-1.5 hover:shadow-[0_14px_0_#0b0908,0_36px_50px_-14px_rgba(11,9,8,0.6)]"
+      >
+        <span
+          style={{ transform: 'translateZ(46px)' }}
+          className="relative grid size-16 shrink-0 place-items-center rounded-[18px] bg-gradient-to-br from-fuego to-brasa text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.45),0_6px_0_#b83a06,0_14px_22px_-6px_rgba(255,91,20,0.7)]"
+        >
+          {p.icono}
+        </span>
+        <span style={{ transform: 'translateZ(24px)' }} className="relative flex-1 sm:pr-10">
+          <span className="block text-[18px] font-bold leading-tight text-negro">{p.t}</span>
+          <span className="mt-1 block text-sm leading-snug text-negro/60">{p.d}</span>
+        </span>
+        <span aria-hidden style={{ transform: 'translateZ(12px)' }} className="display num absolute right-4 top-1/2 hidden sm:block -translate-y-1/2 text-[52px] leading-none text-negro/[0.08]">0{i + 1}</span>
+      </motion.div>
+    </motion.li>
+  )
+}
+
+/* Sello que gira sobre la foto */
+function Sello() {
+  return (
+    <div aria-hidden className="absolute right-4 top-4 size-28 md:right-6 md:top-6 md:size-36">
+      <svg viewBox="0 0 100 100" className="girar absolute inset-0 size-full">
+        <defs><path id="circulo-sello" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" /></defs>
+        <circle cx="50" cy="50" r="49" fill="#fff" />
+        <text className="fill-negro text-[9px] font-bold uppercase ">
+          <textPath href="#circulo-sello" textLength="228" lengthAdjust="spacing">Res colombiana · Plancha a 230 °C · Cero atajos ·</textPath>
+        </text>
+      </svg>
+      <div className="absolute inset-[29%] grid place-items-center rounded-full bg-brasa text-white"><Llama className="h-1/2 w-auto" /></div>
+    </div>
+  )
+}
+
 export function Calidad() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -370,6 +430,7 @@ export function Calidad() {
               style={{ y }}
               className="absolute inset-0 size-full scale-[1.18] object-cover"
             />
+            <Sello />
             <span className="absolute bottom-5 left-5 rounded-full bg-negro/70 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">Plancha a 230 °C, todos los días</span>
           </div>
           <div className="flex flex-col justify-center px-6 pb-10 pt-6 text-negro md:px-12 md:py-14">
@@ -378,23 +439,8 @@ export function Calidad() {
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-negro/80">
               Una bola de carne, una plancha que quema y una espátula pesada. Aplastamos fuerte para que se forme esa costra crocante que sabe a gloria. Así de simple, así de serio.
             </p>
-            <ul className="mt-9 space-y-3">
-              {PILARES.map((p, i) => (
-                <motion.li
-                  key={p.t}
-                  className="group flex items-center gap-4 rounded-[22px] bg-negro/[0.07] p-3 pr-5 transition-colors hover:bg-negro hover:text-white"
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.6 }}
-                  transition={{ delay: 0.15 + i * 0.1, duration: 0.6, ease: suave }}
-                >
-                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-negro text-brasa transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">{p.icono}</span>
-                  <span>
-                    <span className="block text-[17px] font-semibold">{p.t}</span>
-                    <span className="block text-sm leading-snug opacity-70">{p.d}</span>
-                  </span>
-                </motion.li>
-              ))}
+            <ul className="mt-10 space-y-5 [perspective:1200px]">
+              {PILARES.map((p, i) => <Pilar key={p.t} p={p} i={i} />)}
             </ul>
           </div>
         </div>

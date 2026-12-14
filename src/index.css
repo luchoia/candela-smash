@@ -98,7 +98,10 @@ body { font-family: var(--font-sans); overflow-x: clip; background: #fff; }
   animation: latido 1.8s ease-out infinite;
 }
 
+@keyframes girar { to { transform: rotate(360deg); } }
+.girar { animation: girar 18s linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .flotar, .chispa, .correr, .latido::after { animation: none !important; }
+  .flotar, .chispa, .correr, .latido::after, .girar { animation: none !important; }
   .chispa { display: none; }
 }
