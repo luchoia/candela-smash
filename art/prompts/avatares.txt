@@ -1,0 +1,2 @@
+$imagegen A 2 by 2 grid of four separate square headshot portraits of friendly young adult Colombian people (two women, two men, different looks), each smiling naturally, warm soft light, plain warm dark gray backgrounds, photorealistic, each face centered in its square cell, thin black gutters between the four cells, no text. Square 1:1.
+Guárdala como avatares.png en esta carpeta.
