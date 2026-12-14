@@ -36,17 +36,6 @@ body { font-family: var(--font-sans); overflow-x: clip; background: #fff; }
 }
 .num { font-variant-numeric: tabular-nums; }
 
-/* Grano sutil sobre el hero, para que el negro no se vea plano */
-.grano::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
 /* Texto hueco: solo el contorno */
 .hueco {
   -webkit-text-fill-color: transparent;
@@ -60,48 +49,11 @@ body { font-family: var(--font-sans); overflow-x: clip; background: #fff; }
 }
 .flotar { animation: flotar var(--t, 6s) ease-in-out infinite; animation-delay: var(--d, 0s); will-change: transform; }
 
-/* Chispas que suben desde la plancha */
-@keyframes chispa {
-  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
-  12% { opacity: 1; }
-  100% { transform: translate3d(var(--x, 20px), -62vh, 0) scale(0.2); opacity: 0; }
-}
-.chispa {
-  position: absolute;
-  bottom: 0;
-  width: 4px;
-  height: 4px;
-  border-radius: 99px;
-  background: #ffb35c;
-  box-shadow: 0 0 10px 2px #ff6a1e;
-  animation: chispa var(--t, 7s) linear infinite;
-  animation-delay: var(--d, 0s);
-  will-change: transform, opacity;
-}
-
 /* Marquesina */
 @keyframes correr { to { transform: translate3d(-50%, 0, 0); } }
 .correr { animation: correr var(--t, 38s) linear infinite; will-change: transform; }
 .correr-inv { animation-direction: reverse; }
 
-/* Punto que late en los callouts */
-@keyframes latido {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(2.8); opacity: 0; }
-}
-.latido::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 99px;
-  background: inherit;
-  animation: latido 1.8s ease-out infinite;
-}
-
-@keyframes girar { to { transform: rotate(360deg); } }
-.girar { animation: girar 18s linear infinite; }
-
 @media (prefers-reduced-motion: reduce) {
-  .flotar, .chispa, .correr, .latido::after, .girar { animation: none !important; }
-  .chispa { display: none; }
+  .flotar, .correr { animation: none !important; }
 }

@@ -31,12 +31,6 @@ function useIni() {
   return <T,>(v: T) => (quieto ? false : v)
 }
 
-const CHISPAS = Array.from({ length: 16 }, (_, i) => ({
-  left: `${(i * 37) % 100}%`,
-  t: 6 + ((i * 7) % 6),
-  d: -((i * 1.3) % 9),
-  x: ((i % 5) - 2) * 30,
-}))
 
 function Letras({ texto, delay, className }: { texto: string; delay: number; className: string }) {
   const ini = useIni()
@@ -103,7 +97,7 @@ function Callout({ c, i }: { c: (typeof CALLOUTS)[number]; i: number }) {
   const ini = useIni()
   return (
     <div className="absolute z-20 hidden xl:block" style={{ left: `${c.ax}%`, top: `${c.ay}%` }}>
-      <span className="latido absolute -left-[5px] -top-[5px] size-[10px] rounded-full bg-brasa ring-4 ring-negro/60">
+      <span className="absolute -left-[5px] -top-[5px] size-[10px] rounded-full bg-brasa ring-4 ring-negro/60">
         <motion.span className="absolute inset-0 rounded-full bg-brasa" initial={ini({ scale: 0 })} animate={{ scale: 1 }} transition={{ delay: dl, type: 'spring' }} />
       </span>
       <svg width={w} height={h} className="absolute overflow-visible" style={{ left: izq ? -w : 0, top: c.dy < 0 ? -h : 0 }}>
@@ -133,7 +127,6 @@ export function Hero() {
   const smy = useSpring(my, { stiffness: 50, damping: 18 })
   const yHamburguesa = useTransform(p, [0, 1], [0, 160])
   const yTitulo = useTransform(p, [0, 1], [0, -90])
-  const xFantasma = useTransform(p, [0, 1], ['0%', '-12%'])
   const rotHamburguesa = useTransform(smx, (v) => v * 3)
 
   useEffect(() => {
@@ -147,7 +140,7 @@ export function Hero() {
   }, [quieto, mx, my])
 
   return (
-    <section ref={ref} id="inicio" className="grano relative isolate overflow-hidden bg-negro pb-48 pt-28 text-white md:pb-44 md:pt-32">
+    <section ref={ref} id="inicio" className="relative isolate overflow-hidden bg-negro pb-48 pt-28 text-white md:pb-44 md:pt-32">
       {/* resplandor de la plancha */}
       <motion.div
         aria-hidden
@@ -157,24 +150,6 @@ export function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: ATERRIZA - 0.1, duration: 1.2, ease: 'easeOut' }}
       />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%] overflow-hidden">
-        {CHISPAS.map((c, i) => (
-          <span key={i} className="chispa" style={{ left: c.left, ['--t' as string]: `${c.t}s`, ['--d' as string]: `${c.d}s`, ['--x' as string]: `${c.x}px` }} />
-        ))}
-      </div>
-
-      {/* marca gigante detrás */}
-      <motion.div aria-hidden className="pointer-events-none absolute inset-x-0 top-[18%] -z-10 flex justify-center" style={{ x: xFantasma }}>
-        <motion.span
-          className="display hueco whitespace-nowrap text-[42vw] text-white/[0.13] md:text-[30vw]"
-          initial={ini({ opacity: 0, scale: 1.08 })}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.6, ease: 'easeOut' }}
-        >
-          Candela
-        </motion.span>
-      </motion.div>
-
       {INGREDIENTES.map((ing, i) => (
         <Ingrediente key={ing.n} ing={ing} i={i} p={p} mx={smx} my={smy} />
       ))}
@@ -240,10 +215,10 @@ export function Hero() {
           </p>
           <button
             onClick={() => irA('menu')}
-            className="group inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-white/80 transition-colors hover:text-white"
+            className="group inline-flex items-center gap-3 text-[15px] font-semibold text-white/80 transition-colors hover:text-white"
           >
             Ver la carta
-            <span className="grid size-11 place-items-center rounded-full border border-white/20 transition-all group-hover:translate-y-1 group-hover:border-brasa group-hover:bg-brasa">
+            <span className="grid size-11 place-items-center rounded-full border border-white/20 transition-[translate,background-color,border-color] group-hover:translate-y-1 group-hover:border-brasa group-hover:bg-brasa">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12m0 0L2 8m5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </span>
           </button>

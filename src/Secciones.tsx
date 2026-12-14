@@ -26,8 +26,6 @@ const Flecha = ({ className = '' }) => (
 const Mas = () => <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
 const Check = () => <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="m1.5 6.5 3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
 const Estrella = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></svg>
-const Instagram = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
-const TikTok = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2c.3 2.4 1.7 4 4.2 4.2v3.2c-1.5.1-2.9-.4-4.2-1.2v6.6c0 4.4-4.2 7.4-8.4 5.8-2.9-1.1-4.4-4.4-3.4-7.4.9-2.7 3.6-4.4 6.4-4v3.4c-1.5-.4-3.2.5-3.5 2.1-.3 1.4.6 2.8 2 3.1 1.6.3 3.1-.9 3.1-2.6V2z" /></svg>
 const WhatsApp = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2m0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2m4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.3-.2-.5-.3" /></svg>
 const Moto = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="5.5" cy="17" r="3" /><circle cx="18.5" cy="17" r="3" /><path d="M8.5 17h6l3-7h-4l-1.5 3.5H7M14 6h3l1.5 4" /></svg>
 
@@ -69,7 +67,7 @@ export function Nav({ carrito }: { carrito: number }) {
             ))}
           </ul>
           <div className="relative z-50 flex items-center gap-2">
-            <button onClick={() => ir('menu')} className="group relative inline-flex h-11 items-center gap-2 rounded-full bg-white pl-5 pr-2 text-[15px] font-semibold text-negro transition-transform hover:scale-[1.03] active:scale-95">
+            <button onClick={() => ir('menu')} className="group relative inline-flex h-11 items-center gap-2 rounded-full bg-white pl-5 pr-2 text-[15px] font-semibold text-negro transition-transform active:scale-95">
               Pedir ya
               <span className="grid size-7 place-items-center rounded-full bg-brasa text-white transition-transform duration-300 group-hover:rotate-[-45deg]">
                 <Flecha className="size-3.5" />
@@ -119,7 +117,7 @@ export function Nav({ carrito }: { carrito: number }) {
             </ul>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="flex items-center justify-between text-white/60">
               <span className="text-sm">Medellín y Bogotá</span>
-              <div className="flex gap-4"><Instagram /><TikTok /><WhatsApp /></div>
+              <a href="https://wa.me/?text=Hola%20Candela" target="_blank" rel="noreferrer" aria-label="WhatsApp" className="transition-colors hover:text-white"><WhatsApp /></a>
             </motion.div>
           </motion.div>
         )}
@@ -142,13 +140,13 @@ export function Pedido() {
         <Revelar className="xl:-mt-14">
           <button onClick={() => irA('menu')} className="group flex h-full w-full items-center gap-4 rounded-[28px] bg-hueso p-3 pr-5 text-left transition-colors hover:bg-[#ece7e2]">
             <span className="relative size-24 shrink-0 overflow-hidden rounded-[20px] bg-negro">
-              <img src="/img/m-clasica-420.webp" alt="" width={420} height={420} loading="lazy" className="size-full scale-125 object-cover transition-transform duration-700 group-hover:scale-[1.38]" />
+              <img src="/img/m-clasica-420.webp" alt="" width={420} height={420} loading="lazy" className="size-full scale-125 object-cover" />
             </span>
             <span className="flex-1">
               <span className="display block text-[34px] leading-[0.9]">Arma tu pedido</span>
               <span className="mt-1.5 block text-sm leading-snug text-negro/60">Escoge carne, queso y extras. Lo armamos al momento.</span>
             </span>
-            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-negro/15 transition-all group-hover:border-negro group-hover:bg-negro group-hover:text-white">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-negro/15 transition-colors group-hover:border-negro group-hover:bg-negro group-hover:text-white">
               <Flecha />
             </span>
           </button>
@@ -159,7 +157,7 @@ export function Pedido() {
             href="https://wa.me/?text=Hola%20Candela%2C%20quiero%20pedir%20a%20domicilio"
             target="_blank"
             rel="noreferrer"
-            className="group relative inline-flex h-16 items-center gap-4 overflow-hidden rounded-full bg-negro pl-8 pr-2.5 text-lg font-semibold text-white shadow-[0_20px_40px_-12px_rgba(255,91,20,0.55)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+            className="group relative inline-flex h-16 items-center gap-4 overflow-hidden rounded-full bg-negro pl-8 pr-2.5 text-lg font-semibold text-white shadow-[0_16px_32px_-12px_rgba(11,9,8,0.35)] transition-transform active:scale-[0.98]"
           >
             <span className="absolute inset-0 -translate-x-full bg-brasa transition-transform duration-500 ease-out group-hover:translate-x-0" />
             <Moto />
@@ -173,7 +171,6 @@ export function Pedido() {
 
         <Revelar delay={0.16} className="xl:-mt-14">
           <div className="relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-[28px] bg-carbon p-5 pl-6 text-white ring-1 ring-white/10">
-            <div aria-hidden className="absolute -right-10 -top-16 size-48 rounded-full bg-brasa/30 blur-3xl" />
             <div className="relative">
               <p className="display num whitespace-nowrap text-[46px] leading-[0.85] text-brasa md:text-[54px]">+85 mil</p>
               <p className="mt-1 text-sm text-white/70">antojos resueltos</p>
@@ -218,9 +215,8 @@ function Tarjeta({ p, alAgregar }: { p: Producto; alAgregar: () => void }) {
     return () => clearTimeout(t)
   }, [listo])
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[32px] bg-black text-white transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_40px_60px_-24px_rgba(255,91,20,0.55)]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[32px] bg-black text-white ">
       <div className="relative aspect-[5/4] overflow-hidden">
-        <div aria-hidden className="absolute inset-x-10 bottom-0 top-1/3 rounded-full bg-brasa/0 blur-3xl transition-colors duration-700 group-hover:bg-brasa/25" />
         <img
           src={`/img/${p.img}-720.webp`}
           srcSet={`/img/${p.img}-420.webp 420w, /img/${p.img}-720.webp 720w`}
@@ -229,16 +225,16 @@ function Tarjeta({ p, alAgregar }: { p: Producto; alAgregar: () => void }) {
           width={720}
           height={720}
           loading="lazy"
-          className="relative size-full scale-[1.12] object-cover transition-transform duration-700 ease-out group-hover:-rotate-2 group-hover:scale-[1.2]"
+          className="relative size-full scale-[1.12] object-cover"
         />
-        {p.tag && <span className="absolute left-4 top-4 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">{p.tag}</span>}
+        {p.tag && <span className="absolute left-4 top-4 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">{p.tag}</span>}
         <button
           onClick={() => {
             if (!listo) alAgregar()
             setListo(true)
           }}
           aria-label={`Agregar ${p.nombre} al pedido`}
-          className={`absolute right-4 top-4 inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-all duration-300 hover:scale-105 active:scale-95 ${listo ? 'bg-white text-negro' : 'bg-brasa text-white hover:bg-fuego'}`}
+          className={`absolute right-4 top-4 inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-[background-color,color,transform] duration-200 active:scale-95 ${listo ? 'bg-white text-negro' : 'bg-brasa text-white hover:bg-fuego'}`}
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={String(listo)} className="inline-flex items-center gap-1.5" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
@@ -266,7 +262,7 @@ export function Menu({ alAgregar }: { alAgregar: () => void }) {
       <div className="mx-auto max-w-[1376px]">
         <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <Revelar>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-brasa">La carta</p>
+            <p className="mb-4 text-[15px] font-semibold text-brasa">La carta</p>
             <h2 className="display text-[22vw] leading-[0.8] md:text-[148px]">¿Qué se <span className="text-brasa">antoja</span>?</h2>
           </Revelar>
           <Revelar delay={0.1}>
@@ -375,34 +371,32 @@ function Pilar({ p, i }: { p: (typeof PILARES)[number]; i: number }) {
         className="relative flex h-full items-center gap-5 rounded-[26px] bg-white p-4 pr-6 shadow-[0_20px_40px_-16px_rgba(11,9,8,0.5)] transition-[box-shadow,translate] duration-300 hover:-translate-y-1.5 hover:shadow-[0_32px_56px_-18px_rgba(11,9,8,0.6)]"
       >
         <span style={{ transform: 'translateZ(60px)', transformStyle: 'preserve-3d' }} className="relative -my-8 grid size-24 shrink-0 place-items-center md:size-28">
-          <span aria-hidden className="absolute inset-2 rounded-full bg-[radial-gradient(circle,rgba(255,138,30,0.55),transparent_70%)] blur-md" />
           <img
             src={`/img/icono-${p.img}-280.webp`}
             alt=""
             width={280}
             height={280}
             loading="lazy"
-            className="relative w-full object-contain drop-shadow-[0_14px_12px_rgba(11,9,8,0.45)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[-6deg] group-hover:scale-110"
+            className="relative w-full object-contain drop-shadow-[0_14px_12px_rgba(11,9,8,0.45)]"
           />
         </span>
-        <span style={{ transform: 'translateZ(24px)' }} className="relative flex-1 sm:pr-16">
+        <span style={{ transform: 'translateZ(24px)' }} className="relative flex-1">
           <span className="block text-[18px] font-bold leading-tight text-negro">{p.t}</span>
           <span className="mt-1 block text-sm leading-snug text-negro/60">{p.d}</span>
         </span>
-        <span aria-hidden style={{ transform: 'translateZ(12px)' }} className="display num absolute right-4 top-1/2 hidden sm:block -translate-y-1/2 text-[52px] leading-none text-negro/[0.08]">0{i + 1}</span>
       </motion.div>
     </motion.li>
   )
 }
 
-/* Sello que gira sobre la foto */
+/* Sello sobre la foto */
 function Sello() {
   return (
     <div aria-hidden className="absolute right-4 top-4 size-28 md:right-6 md:top-6 md:size-36">
-      <svg viewBox="0 0 100 100" className="girar absolute inset-0 size-full">
+      <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
         <defs><path id="circulo-sello" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" /></defs>
         <circle cx="50" cy="50" r="49" fill="#fff" />
-        <text className="fill-negro text-[9px] font-bold uppercase ">
+        <text className="fill-negro text-[9px] font-bold uppercase">
           <textPath href="#circulo-sello" textLength="228" lengthAdjust="spacing">Res colombiana · Plancha a 230 °C · Cero atajos ·</textPath>
         </text>
       </svg>
@@ -435,7 +429,7 @@ export function Calidad() {
             <span className="absolute bottom-5 left-5 rounded-full bg-negro/70 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">Plancha a 230 °C, todos los días</span>
           </div>
           <div className="flex flex-col justify-center px-6 pb-10 pt-6 text-negro md:px-12 md:py-14">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-negro/70">Nuestra receta</p>
+            <p className="mb-4 text-[15px] font-semibold text-negro/70">Nuestra receta</p>
             <h2 className="display text-[22vw] leading-[0.8] md:text-[128px]">Cero<br />atajos.</h2>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-negro/80">
               Una bola de carne, una plancha que quema y una espátula pesada. Aplastamos fuerte para que se forme esa costra crocante que sabe a gloria. Así de simple, así de serio.
@@ -465,7 +459,7 @@ export function Combo() {
               <p className="pb-2 text-sm text-white/55">Te ahorras <span className="num font-semibold text-white">$12.000</span></p>
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
-              <button onClick={() => irA('sedes')} className="group inline-flex h-14 items-center gap-3 rounded-full bg-white pl-7 pr-2 font-semibold text-negro transition-transform hover:scale-[1.03] active:scale-95">
+              <button onClick={() => irA('sedes')} className="group inline-flex h-14 items-center gap-3 rounded-full bg-white pl-7 pr-2 font-semibold text-negro transition-transform active:scale-95">
                 Pedir para recoger
                 <span className="grid size-10 place-items-center rounded-full bg-negro text-white transition-transform duration-300 group-hover:translate-x-1"><Flecha /></span>
               </button>
@@ -511,7 +505,7 @@ export function Eventos() {
     <section id="eventos" className="scroll-mt-20 bg-white px-5 pb-24 md:px-8 md:pb-32">
       <Revelar className="mx-auto flex max-w-[1376px] flex-col gap-8 rounded-[36px] border border-negro/10 p-7 md:rounded-[48px] md:p-12 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-brasa">Eventos</p>
+          <p className="mb-3 text-[15px] font-semibold text-brasa">Eventos</p>
           <h2 className="display text-[15vw] leading-[0.82] md:text-[84px]">Llevamos la plancha<br />a su parche</h2>
           <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-negro/65">Cumpleaños, oficina, matrimonio o el partido con los amigos. Montamos la plancha y smasheamos ahí mismo, desde 30 personas.</p>
           <ul className="mt-6 flex flex-wrap gap-2">
@@ -540,24 +534,16 @@ export function Footer() {
             <img src="/logo-candela.svg" alt="Candela Smash Burgers" width={417} height={120} loading="lazy" className="h-14 w-auto md:h-16" />
             <p className="mt-5 max-w-sm text-white/60">Smash burgers hechas al momento en Medellín y Bogotá. Domicilio, pa' llevar o en la barra.</p>
           </div>
-          <div className="flex gap-3">
-            {[
-              ['Instagram', <Instagram key="i" />],
-              ['TikTok', <TikTok key="t" />],
-              ['WhatsApp', <WhatsApp key="w" />],
-            ].map(([n, ic]) => (
-              <a key={n as string} href="#" aria-label={n as string} className="grid size-12 place-items-center rounded-full border border-white/15 text-white/80 transition-all hover:-translate-y-1 hover:border-brasa hover:bg-brasa hover:text-white">
-                {ic}
-              </a>
-            ))}
-          </div>
+          <a href="https://wa.me/?text=Hola%20Candela" target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid size-12 place-items-center rounded-full border border-white/15 text-white/80 transition-colors hover:border-brasa hover:bg-brasa hover:text-white">
+            <WhatsApp />
+          </a>
         </div>
 
-        <h2 className="mt-14 text-sm font-semibold uppercase tracking-[0.2em] text-brasa">Sedes</h2>
+        <h2 className="mt-14 text-[15px] font-semibold text-brasa">Sedes</h2>
         <div className="mt-6 grid gap-px overflow-hidden rounded-[28px] bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {SEDES.map((s) => (
             <div key={s.barrio} className="group bg-negro p-6 transition-colors hover:bg-carbon">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">{s.ciudad}</p>
+              <p className="text-sm text-white/45">{s.ciudad}</p>
               <p className="display mt-2 text-[44px] leading-none transition-colors group-hover:text-brasa">{s.barrio}</p>
               <p className="mt-3 text-[15px] text-white/80">{s.dir}</p>
               <ul className="mt-4 space-y-1 text-sm text-white/50">
@@ -572,8 +558,6 @@ export function Footer() {
             {LINKS.map(([t, id]) => (
               <li key={id}><a href={`#${id}`} onClick={(e) => { e.preventDefault(); irA(id) }} className="transition-colors hover:text-white">{t}</a></li>
             ))}
-            <li><a href="#" className="transition-colors hover:text-white">Trabaja con nosotros</a></li>
-            <li><a href="#" className="transition-colors hover:text-white">Términos y privacidad</a></li>
           </ul>
           <p>© 2026 Candela Smash Burgers. Hecho en Colombia con hambre.</p>
         </div>
